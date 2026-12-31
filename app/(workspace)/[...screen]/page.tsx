@@ -1,3 +1,4 @@
+import {isShowcase} from "@/lib/showcase"
 import {cookies} from "next/headers"
 import {notFound,redirect} from "next/navigation"
 import Workspace from "@/components/workspace"
@@ -7,7 +8,7 @@ import {staff} from "@/server/shop.mjs"
 import {getCatalog} from "@/lib/store"
 export const dynamic="force-dynamic"
 export default async function Screen({params}:{params:Promise<{screen:string[]}>}){
-  if(process.env.STOREFRONT_SHOWCASE==="1")notFound()
+  if(isShowcase())notFound()
   const {screen:parts}=await params
   const path=parts.join("/")
   const purchase=/^purchase\/[a-z0-9_-]{1,80}$/.test(path)
