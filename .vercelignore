@@ -1,0 +1,10 @@
+**/.env*
+.musicclub-local/
+.offline/
+materials/
+generated_images/
+preview.html
+node_modules/
+.next/
+public/*收款*
+public/*二维码*
